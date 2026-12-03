@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide AUSA en ligne</title>
+<style>
+/* Mise en page : une colonne de lecture, étapes cochables, encadrés « à copier ». */
+:root {
+  --blue: #1668a3; --blue-dark: #0d4573; --sea: #e7f3fb; --gold: #946a1c; --gold-light: #f7ecd4;
+  --green: #2f6a42; --green-light: #e6f2e9; --red-light: #fbe9e5; --red: #8f2e1c;
+  --ink: #1d2733; --muted: #5b6774; --line: #e3e7ec; --bg: #ffffff; --stone: #f7f2e9;
+  --font: "Avenir Next", "Segoe UI", "Helvetica Neue", Roboto, Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { color-scheme: light; }
+body { margin: 0; font-family: var(--font); font-size: 17px; line-height: 1.65; color: var(--ink); background: var(--bg); }
+.wrap { max-width: 860px; margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-right, 0px)) 80px max(16px, env(safe-area-inset-left, 0px)); }
+header.top { background: linear-gradient(180deg, #fffaf0, var(--sea)); border-bottom: 1px solid var(--line); }
+header.top .wrap { padding-top: 40px; padding-bottom: 34px; }
+.eyebrow { font-size: .8rem; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
+h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); line-height: 1.15; color: var(--blue-dark); margin: 8px 0 12px; text-wrap: balance; }
+h2 { font-size: 1.55rem; color: var(--blue-dark); margin: 0 0 6px; text-wrap: balance; line-height: 1.25; }
+h3 { font-size: 1.12rem; color: var(--blue-dark); margin: 26px 0 8px; }
+p { margin: 0 0 12px; }
+a { color: var(--blue); }
+.lead { color: var(--muted); font-size: 1.08rem; max-width: 680px; }
+.progress { margin-top: 18px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-weight: 600; color: var(--blue-dark); }
+.bar { flex: 1 1 220px; height: 10px; border-radius: 99px; background: #fff; border: 1px solid var(--line); overflow: hidden; }
+.bar span { display: block; height: 100%; width: 0; background: var(--blue); transition: width .3s; }
+
+nav.toc { margin: 28px 0 8px; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+nav.toc a { display: flex; gap: 10px; align-items: center; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; text-decoration: none; color: var(--ink); font-weight: 600; background: #fff; }
+nav.toc a:hover { border-color: var(--blue); background: var(--sea); }
+nav.toc b { flex: 0 0 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--blue); color: #fff; font-size: .9rem; }
+
+section.part { padding-top: 46px; scroll-margin-top: 10px; }
+.part-head { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 14px; }
+.part-head .num { flex: 0 0 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--blue); color: #fff; font-weight: 700; font-size: 1.15rem; }
+.part-head .when { font-size: .9rem; color: var(--muted); }
+
+ol.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+ol.steps li { border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+ol.steps label { display: flex; gap: 14px; padding: 14px 16px; cursor: pointer; align-items: flex-start; }
+ol.steps input { flex: 0 0 22px; width: 22px; height: 22px; margin-top: 3px; accent-color: var(--green); }
+ol.steps .txt { min-width: 0; }
+ol.steps .txt strong { color: var(--blue-dark); }
+ol.steps li:has(input:checked) { background: var(--green-light); border-color: #b9dcc4; }
+ol.steps li:has(input:checked) .txt { color: var(--muted); }
+.path { display: inline; font-weight: 700; color: var(--blue-dark); background: var(--sea); padding: 1px 7px; border-radius: 6px; white-space: normal; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em; background: var(--stone); padding: 1px 6px; border-radius: 5px; overflow-wrap: anywhere; }
+
+.note { border-radius: 12px; padding: 14px 16px; margin: 14px 0; font-size: .97rem; }
+.note.info { background: var(--sea); color: var(--blue-dark); }
+.note.warn { background: var(--gold-light); color: #5b4514; }
+.note.ok { background: var(--green-light); color: var(--green); }
+
+.copy { border: 1px solid var(--line); border-radius: 14px; margin: 12px 0; overflow: hidden; background: #fff; }
+.copy-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 14px; background: var(--stone); font-weight: 700; font-size: .92rem; color: var(--blue-dark); flex-wrap: wrap; }
+.copy-head button { border: 1.5px solid var(--blue); background: #fff; color: var(--blue); border-radius: 99px; padding: 6px 14px; font: inherit; font-weight: 700; font-size: .85rem; cursor: pointer; }
+.copy-head button.done { background: var(--green); border-color: var(--green); color: #fff; }
+.copy pre { margin: 0; padding: 14px; white-space: pre-wrap; word-break: break-word; font-family: var(--font); font-size: .97rem; line-height: 1.6; }
+
+.table-wrap { overflow-x: auto; margin: 12px 0; border: 1px solid var(--line); border-radius: 14px; }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; min-width: 540px; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { background: var(--stone); color: var(--blue-dark); }
+tr:last-child td { border-bottom: 0; }
+
+.done-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px; margin: 12px 0; padding: 0; list-style: none; }
+.done-list li { background: var(--green-light); color: var(--green); border-radius: 10px; padding: 9px 12px; font-size: .94rem; font-weight: 600; }
+.done-list li::before { content: "✓ "; }
+
+details.faq { border: 1px solid var(--line); border-radius: 14px; margin: 10px 0; background: #fff; }
+details.faq summary { cursor: pointer; padding: 14px 16px; font-weight: 700; color: var(--blue-dark); }
+details.faq div { padding: 0 16px 14px; }
+footer { margin-top: 50px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media print { nav.toc, .progress, .copy-head button { display: none; } section.part { page-break-inside: avoid; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <span class="eyebrow">AUSA · ausantibes.fr</span>
+    <h1>Mettre le site en ligne et le faire connaître</h1>
+    <p class="lead">Toutes les étapes, dans l’ordre, avec les textes déjà rédigés. Cochez chaque étape une fois faite : votre progression est gardée dans ce navigateur.</p>
+    <div class="progress"><span id="count">0 étape faite</span><div class="bar"><span id="bar"></span></div></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <nav class="toc" aria-label="Sommaire">
+    <a href="#p1"><b>1</b> Préparer (5 min)</a>
+    <a href="#p2"><b>2</b> Mettre le site en ligne (20 min)</a>
+    <a href="#p3"><b>3</b> Boîte e-mail et sécurité (10 min)</a>
+    <a href="#p4"><b>4</b> Tout tester (10 min)</a>
+    <a href="#p5"><b>5</b> Inscrire le site sur Google (15 min)</a>
+    <a href="#p6"><b>6</b> Fiche Google Maps (20 min)</a>
+    <a href="#p7"><b>7</b> Annuaires et réseaux (1 à 2 h)</a>
+    <a href="#p8"><b>8</b> Faire vivre le site (chaque mois)</a>
+  </nav>
+
+  <div class="note info"><strong>Bon à savoir :</strong> les menus de Hostinger changent parfois de nom. Si vous ne trouvez pas exactement un bouton, cherchez un mot proche (par exemple « Fichiers » au lieu de « Gestionnaire de fichiers »).</div>
+
+  <!-- ================================================================== -->
+  <section class="part" id="p1">
+    <div class="part-head"><div class="num">1</div><div><h2>Préparer</h2><div class="when">5 minutes · une seule fois</div></div></div>
+    <ol class="steps">
+      <li><label><input type="checkbox"><span class="txt"><strong>Téléchargez le fichier <code>ausantibes-site.zip</code></strong> que je vous ai envoyé, sur votre ordinateur (de préférence un ordinateur, plus simple qu’un téléphone pour cette étape). Ne le décompressez pas.</span></label></li>
+      <li><label><input type="checkbox"><span class="txt"><strong>Ouvrez Hostinger</strong> : allez sur <code>hpanel.hostinger.com</code> et connectez-vous avec votre compte.</span></label></li>
+      <li><label><input type="checkbox"><span class="txt"><strong>Vérifiez que le domaine est bien relié à l’hébergement</strong> : dans <span class="path">Sites web</span>, la ligne <code>ausantibes.fr</code> doit apparaître. Si Hostinger vous propose de « créer un site » avec un assistant (WordPress, Website Builder…), choisissez <strong>« Ignorer »</strong> ou <strong>« Site vide »</strong> : notre site est déjà prêt.</span></label></li>
+    </ol>
+  </section>
+
+  <!-- ================================================================== -->
+  <section class="part" id="p2">
+    <div class="part-head"><div class="num">2</div><div><h2>Mettre le site en ligne</h2><div class="when">20 minutes · une seule fois</div></div></div>
+    <ol class="steps">
+      <li><label><input type="checkbox"><span class="txt">Dans <span class="path">Sites web</span>, à côté de <code>ausantibes.fr</code>, cliquez sur <strong>« Tableau de bord »</strong> (ou « Gérer »).</span></label></li>
+      <li><label><input type="checkbox"><span class="txt">Ouvrez le <span class="path">Gestionnaire de fichiers</span> (dans la colonne de gauche ou dans « Fichiers »).</span></label></li>
+      <li><label><input type="checkbox"><span class="txt">Double-cliquez sur le dossier <strong><code>public_html</code></strong>. C’est le dossier que les visiteurs voient.</span></label></li>
+      <li><label><input type="checkbox"><span class="txt"><strong>Videz-le</strong> : sélectionnez les fichiers déjà présents (souvent <code>default.php</code> ou <code>index.php</code>) et supprimez-les. <em>Ne touchez pas au dossier <code>.well-known</code> s’il existe.</em></span></label></li>
+      <li><label><input type="checkbox"><span class="txt">Cliquez sur l’icône <strong>« Envoyer »</strong> (une flèche vers le haut) et choisissez <code>ausantibes-site.zip</code>. Attendez la fin de l’envoi.</span></label></li>
+      <li><label><input type="checkbox"><span class="txt">Faites un clic droit sur <code>ausantibes-site.zip</code> → <strong>« Extraire »</strong>. Quand on vous demande le dossier, laissez <code>public_html</code> (ou tapez un point <code>.</code>, qui veut dire « ici »).</span></label></li>
+      <li><label><input type="checkbox"><span class="txt"><strong>Vérifiez</strong> : dans <code>public_html</code>, vous devez voir directement <code>index.html</code>, <code>contact.html</code>, <code>envoi.php</code>, <code>config.php</code>, les dossiers <code>assets</code> et <code>actualites</code>. Si vous voyez un dossier intermédiaire à la place, ouvrez-le, sélectionnez tout et déplacez le contenu dans <code>public_html</code>.</span></label></li>
+      <li><label><input type="checkbox"><span class="txt">Supprimez le fichier <code>ausantibes-site.zip</code> de <code>public_html</code> (il ne sert plus).</span></label></li>
+      <li><label><input type="checkbox"><span class="txt"><strong>Fichiers cachés :</strong> le fichier <code>.htaccess</code> commence par un point, il peut être invisible. Dans le gestionnaire, activez « Afficher les fichiers cachés » (icône d’œil ou réglages) et vérifiez qu’il est bien là.</span></label></li>
+      <li><label><input type="checkbox"><span class="txt">Ouvrez <code>https://ausantibes.fr</code> dans votre navigateur : la page d’accueil de l’AUSA doit s’afficher. 🎉</span></label></li>
+    </ol>
+    <div class="note warn"><strong>Toujours la page Hostinger ?</strong> Attendez 10 minutes, puis rechargez la page en vidant le cache (sur ordinateur : Ctrl + F5, ou Cmd + Maj + R sur Mac). Si le domaine vient d’être acheté, il peut falloir jusqu’à 24 heures.</div>
+  </section>
+
+  <!-- ================================================================== -->
+  <section class="part" id="p3">
+    <div class="part-head"><div class="num">3</div><div><h2>Boîte e-mail et sécurité</h2><div class="when">10 minutes · une seule fois</div></div></div>
+    <ol class="steps">
+      <li><label><input type="checkbox"><span class="txt"><strong>Créez la boîte e-mail</strong> si ce n’est pas fait : <span class="path">E-mails</span> → <code>ausantibes.fr</code> → « Créer un compte e-mail » → <code>contact@ausantibes.fr</code> avec un mot de passe solide (notez-le en lieu sûr).</span></label></li>
+      <li><label><input type="checkbox"><span class="txt"><strong>Lisez vos e-mails</strong> sur <code>mail.hostinger.com</code>, ou ajoutez la boîte sur votre téléphone (Hostinger affiche les réglages dans « Configurer des appareils »).</span></label></li>
+      <li><label><input type="checkbox"><span class="txt"><strong>Authentification des e-mails</strong> : dans <span class="path">E-mails</span>, cherchez « Authentification » ou « Délivrabilité » et vérifiez que SPF, DKIM et DMARC sont au vert. Hostinger les règle souvent automatiquement ; sinon, cliquez sur « Configurer ». Cela évite que vos messages arrivent dans les indésirables.</span></label></li>
+      <li><label><input type="checkbox"><span class="txt"><strong>Cadenas HTTPS</strong> : <span class="path">Sécurité</span> → <span class="path">SSL</span>. Le certificat de <code>ausantibes.fr</code> doit être « Actif ». Sinon, cliquez sur « Installer » (gratuit). Activez aussi « Forcer HTTPS » si l’option existe.</span></label></li>
+      <li><label><input type="checkbox"><span class="txt"><strong>Version PHP</strong> : dans <span class="path">Avancé</span> → « Configuration PHP », choisissez PHP 8.1 ou plus récent (nécessaire pour les formulaires).</span></label></li>
+    </ol>
+  </section>
+
+  <!-- ================================================================== -->
+  <section class="part" id="p4">
+    <div class="part-head"><div class="num">4</div><div><h2>Tout tester</h2><div class="when">10 minutes · sur ordinateur ET sur téléphone</div></div></div>
+    <ol class="steps">
+      <li><label><input type="checkbox"><span class="txt">Tapez <code>ausantibes.fr</code>, puis <code>www.ausantibes.fr</code> : les deux doivent arriver sur <code>https://ausantibes.fr</code> avec un cadenas.</span></label></li>
+      <li><label><input type="checkbox"><span class="txt">Sur téléphone : touchez <strong>Menu</strong>, ouvrez chaque rubrique (Qui sommes-nous, Nos actions, Nos projets, Actualités, Partenaires, Contact, Nous rejoindre).</span></label></li>
+      <li><label><input type="checkbox"><span class="txt"><strong>Formulaire Contact</strong> : envoyez un message test avec votre e-mail personnel. Vérifiez qu’il arrive dans <code>contact@ausantibes.fr</code> (regardez aussi les indésirables).</span></label></li>
+      <li><label><input type="checkbox"><span class="txt"><strong>Bulletin d’adhésion</strong> (Nous rejoindre → Remplir le bulletin) : envoyez un bulletin test. Vous devez recevoir la fiche complète, et l’adresse indiquée dans le bulletin doit recevoir une copie.</span></label></li>
+      <li><label><input type="checkbox"><span class="txt">Tapez une adresse qui n’existe pas, par exemple <code>ausantibes.fr/test</code> : la page « Cette page s’est perdue en mer… » doit s’afficher.</span></label></li>
+      <li><label><input type="checkbox"><span class="txt">Ouvrez <code>ausantibes.fr/sitemap.xml</code> : une liste d’adresses doit s’afficher. Ouvrez <code>ausantibes.fr/config.php</code> : l’accès doit être refusé (c’est normal, il est protégé).</span></label></li>
+    </ol>
+    <div class="note warn"><strong>Le formulaire n’arrive pas ?</strong> 1) Vérifiez que la boîte <code>contact@ausantibes.fr</code> existe bien (étape 3). 2) Regardez les indésirables. 3) Attendez 15 minutes après la création de la boîte. 4) Toujours rien : écrivez au support Hostinger (chat 24h/24) en disant « la fonction PHP mail() de mon site n’envoie pas de messages ». Envoyez-moi leur réponse si besoin.</div>
+  </section>
+
+  <!-- ================================================================== -->
+  <section class="part" id="p5">
+    <div class="part-head"><div class="num">5</div><div><h2>Inscrire le site sur Google</h2><div class="when">15 minutes · une seule fois</div></div></div>
+    <p>Google découvrirait le site tout seul, mais en plusieurs semaines. Avec la <strong>Search Console</strong> (gratuite), vous lui présentez le site directement et vous voyez comment les gens vous trouvent.</p>
+    <h3>Ce qui est déjà fait dans le site</h3>
+    <ul class="done-list">
+      <li>Titre et description pour chaque page</li>
+      <li>Mots « Antibes » et « association » bien placés</li>
+      <li>Plan du site (sitemap.xml)</li>
+      <li>Fichier robots.txt</li>
+      <li>Fiche d’identité pour Google (RNA, SIREN, adresse)</li>
+      <li>Aperçu soigné lors d’un partage (Facebook, WhatsApp)</li>
+      <li>Adaptation téléphone</li>
+      <li>Images légères et décrites</li>
+      <li>Adresse unique en https, sans www</li>
+      <li>Aucun cookie : pas de bandeau à afficher</li>
+    </ul>
+    <h3>À faire</h3>
+    <ol class="steps">
+      <li><label><input type="checkbox"><span class="txt">Allez sur <code>search.google.com/search-console</code> et connectez-vous avec un compte Google de l’association (créez-en un si besoin, par exemple <code>ausantibes@gmail.com</code>, pour ne pas mélanger avec un compte personnel).</span></label></li>
+      <li><label><input type="checkbox"><span class="txt">Cliquez sur <strong>« Ajouter une propriété »</strong> → choisissez la case de gauche <strong>« Domaine »</strong> → tapez <code>ausantibes.fr</code> → Continuer.</span></label></li>
+      <li><label><input type="checkbox"><span class="txt">Google affiche un code qui commence par <code>google-site-verification=…</code>. Cliquez sur <strong>Copier</strong>.</span></label></li>
+      <li><label><input type="checkbox"><span class="txt">Dans un autre onglet, sur Hostinger : <span class="path">Domaines</span> → <code>ausantibes.fr</code> → <span class="path">DNS / Serveurs de noms</span>. Ajoutez un enregistrement : Type <code>TXT</code>, Nom <code>@</code>, Valeur = le code collé, TTL par défaut → <strong>Ajouter</strong>.</span></label></li>
+      <li><label><input type="checkbox"><span class="txt">Revenez sur Google et cliquez sur <strong>« Valider »</strong>. Si ça échoue, réessayez dans une heure (le temps que l’information circule).</span></label></li>
+      <li><label><input type="checkbox"><span class="txt">Dans le menu de gauche : <span class="path">Sitemaps</span> → tapez <code>sitemap.xml</code> → <strong>Envoyer</strong>. L’état doit devenir « Réussite ».</span></label></li>
+      <li><label><input type="checkbox"><span class="txt">En haut, dans la barre « Inspecter n’importe quelle URL », collez <code>https://ausantibes.fr/</code> → <strong>« Demander une indexation »</strong>. Faites de même pour <code>https://ausantibes.fr/nos-actions.html</code> et <code>https://ausantibes.fr/nous-rejoindre.html</code>.</span></label></li>
+      <li><label><input type="checkbox"><span class="txt"><strong>Bing</strong> (moteur de Microsoft, utilisé aussi par ChatGPT et Edge) : sur <code>bing.com/webmasters</code>, choisissez « Importer depuis Google Search Console ». Deux clics, tout est repris.</span></label></li>
+    </ol>
+    <div class="note info"><strong>Patience :</strong> le site apparaît en général sur Google en quelques jours à 3 semaines. Tapez <code>site:ausantibes.fr</code> dans Google pour voir quelles pages sont déjà connues.</div>
+  </section>
+
+  <!-- ================================================================== -->
+  <section class="part" id="p6">
+    <div class="part-head"><div class="num">6</div><div><h2>Fiche Google Maps (Google Business Profile)</h2><div class="when">20 minutes · très important pour les recherches « près de chez moi »</div></div></div>
+    <p>C’est la fiche qui apparaît à droite dans Google et sur Google Maps quand quelqu’un cherche « association Antibes ».</p>
+    <div class="note warn"><strong>Important :</strong> l’AUSA n’a pas encore de lieu d’accueil ouvert au public (le siège à la Maison des Associations est une adresse administrative). Il faut donc créer une fiche <strong>« zone desservie »</strong> et <strong>masquer l’adresse</strong>. C’est la règle de Google, et cela évite que des personnes se présentent au mauvais endroit.</div>
+    <ol class="steps">
+      <li><label><input type="checkbox"><span class="txt">Allez sur <code>business.google.com</code> avec le compte Google de l’association → « Ajouter votre établissement ».</span></label></li>
+      <li><label><input type="checkbox"><span class="txt">Nom : <strong>AUSA – Union &amp; Solidarité Antibes</strong>. Catégorie principale : <strong>« Association à but non lucratif »</strong> (ou « Organisation à but non lucratif »). Catégories secondaires possibles : « Service de soutien scolaire », « Organisme de bienfaisance ».</span></label></li>
+      <li><label><input type="checkbox"><span class="txt">À la question « Voulez-vous ajouter un lieu que les clients peuvent visiter ? » → répondez <strong>Non</strong>.</span></label></li>
+      <li><label><input type="checkbox"><span class="txt">Zone desservie : ajoutez <strong>Antibes, Juan-les-Pins, Vallauris, Biot, Villeneuve-Loubet, Valbonne</strong>.</span></label></li>
+      <li><label><input type="checkbox"><span class="txt">Coordonnées : site <code>https://ausantibes.fr</code>. Téléphone : facultatif (vous pourrez l’ajouter plus tard).</span></label></li>
+      <li><label><input type="checkbox"><span class="txt">Validation : Google demande de vérifier la fiche (souvent par une courte vidéo du local, des documents ou un appel). Pour une association sans local, une vidéo montrant une action ou des documents officiels (récépissé, statuts) sont souvent acceptés.</span></label></li>
+      <li><label><input type="checkbox"><span class="txt">Une fois validée : collez la description ci-dessous, ajoutez le logo (photo de profil) et 3 à 5 photos de vos <strong>vraies</strong> actions dès que vous en aurez.</span></label></li>
+    </ol>
+    <div class="copy"><div class="copy-head">Description Google (750 caractères max.) <button type="button" data-copy>Copier</button></div>
+<pre>L’AUSA (Association Union & Solidarité Antibes) est une association loi 1901 indépendante, ouverte à tous, créée en 2026 à Antibes. Elle agit pour l’éducation, la solidarité, l’entraide et le lien social à Antibes, Juan-les-Pins et dans les communes voisines.
+
+Nos actions : accompagnement scolaire et aide aux devoirs, orientation des jeunes, collectes solidaires, soutien et orientation des familles, aide à l’insertion professionnelle (offres, CV, mises en relation), rencontres entre habitants.
+
+Vous souhaitez être aidé, devenir bénévole, adhérer ou proposer un partenariat ? Écrivez-nous à contact@ausantibes.fr ou rendez-vous sur ausantibes.fr.</pre></div>
+    <p><strong>Ensuite :</strong> faites aussi la fiche gratuite <strong>Apple Business Connect</strong> (<code>businessconnect.apple.com</code>) pour apparaître dans Plans sur iPhone, avec le même texte.</p>
+  </section>
+
+  <!-- ================================================================== -->
+  <section class="part" id="p7">
+    <div class="part-head"><div class="num">7</div><div><h2>Annuaires, partenaires et réseaux sociaux</h2><div class="when">1 à 2 heures, réparties sur le premier mois</div></div></div>
+    <p>Chaque site sérieux qui renvoie vers <code>ausantibes.fr</code> donne confiance à Google. Pour une association locale, ce sont surtout les sites de la ville, des associations et des plateformes de bénévolat.</p>
+    <div class="table-wrap"><table>
+      <tr><th>Où</th><th>Quoi faire</th><th>Priorité</th></tr>
+      <tr><td><strong>Maison des Associations d’Antibes</strong> / service Vie associative de la Ville</td><td>Demander l’inscription de l’AUSA dans l’annuaire des associations de la ville, avec le lien du site.</td><td>Haute</td></tr>
+      <tr><td><strong>JeVeuxAider.gouv.fr</strong></td><td>Créer le compte de l’association et publier une mission (aide aux devoirs, collectes). Plateforme officielle du bénévolat : visibilité et nouveaux bénévoles.</td><td>Haute</td></tr>
+      <tr><td><strong>Annuaire des entreprises</strong> (annuaire-entreprises.data.gouv.fr)</td><td>Chercher le SIREN 105 295 851 et vérifier que les informations sont justes.</td><td>Haute</td></tr>
+      <tr><td><strong>Journal officiel des associations</strong> (journal-officiel.gouv.fr)</td><td>Si la création n’a pas encore été publiée au JO : la publication est gratuite et renforce la crédibilité.</td><td>Moyenne</td></tr>
+      <tr><td><strong>HelloAsso</strong></td><td>Créer la page gratuite de l’association avec le lien du site. Plus tard : adhésions et dons en ligne sans frais.</td><td>Moyenne</td></tr>
+      <tr><td><strong>France Bénévolat</strong> (antenne des Alpes-Maritimes)</td><td>Référencer l’association et ses besoins en bénévoles.</td><td>Moyenne</td></tr>
+      <tr><td><strong>PagesJaunes</strong></td><td>Créer la fiche gratuite (catégorie associations).</td><td>Basse</td></tr>
+      <tr><td><strong>Associations partenaires</strong></td><td>Demander à chaque partenaire d’ajouter un lien vers <code>ausantibes.fr</code> sur son site ou sa page.</td><td>Haute dès le 1er partenariat</td></tr>
+      <tr><td><strong>Presse locale</strong> (Nice-Matin Antibes, magazine municipal)</td><td>Envoyer un court communiqué lors d’une première action ou d’un événement.</td><td>Au 1er événement</td></tr>
+    </table></div>
+    <div class="copy"><div class="copy-head">Présentation courte pour les annuaires <button type="button" data-copy>Copier</button></div>
+<pre>Association loi 1901 indépendante et ouverte à tous, l’AUSA (Union & Solidarité Antibes) agit pour l’éducation, la solidarité, l’entraide et l’insertion à Antibes et ses environs : aide aux devoirs, orientation des jeunes, collectes solidaires, accompagnement vers l’emploi et rencontres entre habitants. Site : https://ausantibes.fr – Contact : contact@ausantibes.fr</pre></div>
+
+    <h3>Réseaux sociaux</h3>
+    <ol class="steps">
+      <li><label><input type="checkbox"><span class="txt">Créez une <strong>page Facebook</strong> et un compte <strong>Instagram</strong> au nom « AUSA – Union &amp; Solidarité Antibes », avec le logo et le lien <code>https://ausantibes.fr</code>.</span></label></li>
+      <li><label><input type="checkbox"><span class="txt">Envoyez-moi les adresses des pages : je les ajouterai en bas du site et dans la fiche d’identité Google.</span></label></li>
+    </ol>
+    <div class="copy"><div class="copy-head">Bio Instagram / Facebook (150 caractères) <button type="button" data-copy>Copier</button></div>
+<pre>Association solidaire à Antibes 🌊 Éducation · Entraide · Insertion · Vivre-ensemble. Ouverte à tous. Bénévoles bienvenus 👉 ausantibes.fr</pre></div>
+  </section>
+
+  <!-- ================================================================== -->
+  <section class="part" id="p8">
+    <div class="part-head"><div class="num">8</div><div><h2>Faire vivre le site</h2><div class="when">30 minutes par mois</div></div></div>
+    <p>Google met en avant les sites qui bougent. Le plus efficace pour l’AUSA : <strong>une actualité par mois</strong> (une action, une collecte, un appel à bénévoles, une rencontre), avec une vraie photo.</p>
+    <h3>Les recherches que nous visons</h3>
+    <div class="table-wrap"><table>
+      <tr><th>Ce que les gens tapent dans Google</th><th>Page du site qui répond</th></tr>
+      <tr><td>association Antibes · association solidarité Antibes · association 06600</td><td>Accueil, Qui sommes-nous</td></tr>
+      <tr><td>aide aux devoirs Antibes · soutien scolaire association Antibes</td><td>Nos actions (Éducation &amp; Jeunesse)</td></tr>
+      <tr><td>bénévolat Antibes · devenir bénévole Antibes</td><td>Nous rejoindre</td></tr>
+      <tr><td>aide recherche emploi Antibes · aide CV Antibes</td><td>Nos actions (Insertion &amp; Accompagnement)</td></tr>
+      <tr><td>collecte vêtements Antibes · don fournitures scolaires Antibes</td><td>Nos actions (Solidarité) + actualités</td></tr>
+      <tr><td>adhérer association Antibes</td><td>Bulletin d’adhésion</td></tr>
+    </table></div>
+    <h3>Écrire une bonne actualité</h3>
+    <ul>
+      <li>Un titre clair avec un lieu : « Collecte de fournitures scolaires à Antibes : merci aux bénévoles ».</li>
+      <li>3 à 5 phrases : quoi, quand, où, combien de personnes, comment participer la prochaine fois.</li>
+      <li>Une vraie photo (avec l’accord des personnes) plutôt qu’une photo d’illustration.</li>
+      <li>Envoyez-moi le texte et la photo : je l’ajoute en 5 minutes. Vous pouvez aussi le faire seul grâce au fichier <code>actualites/actualites.json</code> (mode d’emploi dans le guide de mise à jour).</li>
+    </ul>
+    <h3>Calendrier</h3>
+    <div class="table-wrap"><table>
+      <tr><th>Quand</th><th>Quoi</th></tr>
+      <tr><td><strong>Jour 1</strong></td><td>Parties 1 à 5 de ce guide.</td></tr>
+      <tr><td><strong>Semaine 1</strong></td><td>Fiche Google (partie 6), page Facebook et compte Instagram, JeVeuxAider.gouv.fr.</td></tr>
+      <tr><td><strong>Mois 1</strong></td><td>Annuaires (partie 7), demande de lien à la Ville et aux partenaires, première actualité avec photo.</td></tr>
+      <tr><td><strong>Chaque mois</strong></td><td>Une actualité ; un coup d’œil à la Search Console (menu « Performances » : combien de personnes ont vu et cliqué le site, avec quels mots).</td></tr>
+      <tr><td><strong>Tous les 3 mois</strong></td><td>Mettre à jour les projets, les partenaires et les photos ; me signaler ce qui a changé dans l’association.</td></tr>
+    </table></div>
+    <div class="note ok"><strong>Mesurer la fréquentation :</strong> la Search Console suffit pour commencer et ne pose aucun cookie. Si vous voulez un jour Google Analytics, il faudra ajouter un bandeau de consentement aux cookies : demandez-le-moi.</div>
+  </section>
+
+  <!-- ================================================================== -->
+  <section class="part" id="faq">
+    <h2>En cas de problème</h2>
+    <details class="faq"><summary>Le site affiche une erreur « 403 » ou une page blanche</summary><div>Les fichiers sont probablement dans un sous-dossier. <code>index.html</code> doit être directement dans <code>public_html</code> (étape 2.7).</div></details>
+    <details class="faq"><summary>Le navigateur dit « Site non sécurisé »</summary><div>Le certificat SSL n’est pas encore actif. Vérifiez l’étape 3.4 ; l’activation peut prendre jusqu’à quelques heures après l’achat du domaine.</div></details>
+    <details class="faq"><summary>Les images ou les couleurs ne s’affichent pas</summary><div>Le dossier <code>assets</code> n’a pas été envoyé ou extrait. Recommencez l’extraction du zip dans <code>public_html</code>.</div></details>
+    <details class="faq"><summary>Je veux modifier un texte ou une information</summary><div>Envoyez-moi la modification : je vous renvoie un nouveau zip. Il suffira de refaire l’étape 2 (envoyer et extraire, en acceptant de remplacer les fichiers existants).</div></details>
+    <details class="faq"><summary>Le site n’apparaît pas sur Google</summary><div>C’est normal les premières semaines. Vérifiez que l’étape 5 est faite et que le sitemap est en « Réussite ». Tapez <code>site:ausantibes.fr</code> dans Google pour suivre l’avancement.</div></details>
+  </section>
+
+  <footer>Guide préparé pour l’AUSA – Association Union &amp; Solidarité Antibes · RNA W061018627 · ausantibes.fr</footer>
+</main>
+
+<script>
+(function () {
+  var boxes = [].slice.call(document.querySelectorAll('ol.steps input[type=checkbox]'));
+  var KEY = 'ausa-guide-v1';
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { saved = {}; }
+  boxes.forEach(function (b, i) { b.id = 'etape-' + i; if (saved[i]) b.checked = true; });
+  function update() {
+    var n = boxes.filter(function (b) { return b.checked; }).length;
+    document.getElementById('count').textContent = n + (n > 1 ? ' étapes faites' : ' étape faite') + ' sur ' + boxes.length;
+    document.getElementById('bar').style.width = Math.round(n / boxes.length * 100) + '%';
+    var s = {}; boxes.forEach(function (b, i) { if (b.checked) s[i] = 1; });
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  boxes.forEach(function (b) { b.addEventListener('change', update); });
+  update();
+  document.querySelectorAll('[data-copy]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var pre = btn.closest('.copy').querySelector('pre');
+      var done = function () { btn.textContent = 'Copié ✓'; btn.classList.add('done'); setTimeout(function () { btn.textContent = 'Copier'; btn.classList.remove('done'); }, 2000); };
+      var fallback = function () { var r = document.createRange(); r.selectNodeContents(pre); var s = getSelection(); s.removeAllRanges(); s.addRange(r); try { document.execCommand('copy'); done(); } catch (e) { btn.textContent = 'Texte sélectionné'; } };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(pre.textContent).then(done, fallback); else fallback();
+    });
+  });
+})();
+</script>
+</body>
+</html>
